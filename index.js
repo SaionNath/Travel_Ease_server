@@ -21,7 +21,7 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    await client.connect();
+    // await client.connect();
     console.log("Database connected successfully");
 
     const db = client.db("Travel_Ease");
@@ -50,7 +50,6 @@ async function run() {
       try {
         const newVehicle = req.body;
         newVehicle.createdAt = new Date();
-
         const result = await vehiclesCollection.insertOne(newVehicle);
 
         res.send({
@@ -60,9 +59,7 @@ async function run() {
         });
       } catch (error) {
         console.error("Error adding vehicle:", error);
-        res
-          .status(500)
-          .send({ success: false, message: "Failed to add vehicle" });
+        res.status(500).send({ success: false, message: "Failed to add vehicle" });
       }
     });
 
@@ -93,9 +90,7 @@ async function run() {
         res.send({ success: true, result });
       } catch (error) {
         console.error("Error adding booking:", error);
-        res
-          .status(500)
-          .send({ success: false, message: "Failed to add booking" });
+        res.status(500).send({ success: false, message: "Failed to add booking" });
       }
     });
 
@@ -111,9 +106,7 @@ async function run() {
     app.get("/my_vehicles", async (req, res) => {
       const email = req.query.email;
       if (!email)
-        return res
-          .status(400)
-          .send({ success: false, message: "Email is required" });
+        return res.status(400).send({ success: false, message: "Email is required" });
 
       const query = { userEmail: email };
       const result = await vehiclesCollection.find(query).toArray();
@@ -129,15 +122,11 @@ async function run() {
         if (result.deletedCount > 0) {
           res.send({ success: true, message: "Vehicle deleted successfully" });
         } else {
-          res
-            .status(404)
-            .send({ success: false, message: "Vehicle not found" });
+          res.status(404).send({ success: false, message: "Vehicle not found" });
         }
       } catch (error) {
         console.error("Error deleting vehicle:", error);
-        res
-          .status(500)
-          .send({ success: false, message: "Failed to delete vehicle" });
+        res.status(500).send({ success: false, message: "Failed to delete vehicle" });
       }
     });
 
@@ -153,8 +142,7 @@ async function run() {
         if (result.modifiedCount > 0) {
           res.send({ success: true, message: "Vehicle updated successfully" });
         } else {
-          res
-            .status(404)
+          res.status(404)
             .send({
               success: false,
               message: "Vehicle not found or no changes made",
@@ -162,9 +150,7 @@ async function run() {
         }
       } catch (error) {
         console.error("Error updating vehicle:", error);
-        res
-          .status(500)
-          .send({ success: false, message: "Failed to update vehicle" });
+        res.status(500).send({ success: false, message: "Failed to update vehicle" });
       }
     });
   } finally {
